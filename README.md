@@ -7,6 +7,8 @@
 - 每关都经过**难度评估**，分为 简单 / 普通 / 困难 / 大师 四档
 - 内置 5×5 / 6×6 / 7×7 共 240 关（每种棋盘每档 20 关）
 
+**在线试玩：<https://ccimon.github.io/AnimalSudoku/>**（GitHub Pages，自动从 `main` 分支发布）
+
 ## 快速开始
 
 ```bash
