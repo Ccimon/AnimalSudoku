@@ -16,8 +16,12 @@
         <h1><span class="logo">🐾</span>动物数独</h1>
         <p class="tagline">给每种颜色放一只小动物：同一行、同一列、相邻格子都不能有两只</p>
       </header>
+      <div id="tutorial-entry"></div>
       <nav class="size-tabs" id="size-tabs" aria-label="棋盘大小"></nav>
-      <p class="progress-text" id="progress-text"></p>
+      <div class="progress-row">
+        <p class="progress-text" id="progress-text"></p>
+        <button id="btn-tutorial" class="btn small" hidden>📖 新手教程</button>
+      </div>
       <div id="level-list"></div>
       <details class="rules">
         <summary>玩法与规则</summary>
@@ -46,6 +50,17 @@
           <span id="stat-hints" title="提示次数">💡 0</span>
         </div>
       </header>
+      <div id="coach" class="coach" hidden>
+        <span class="num" id="coach-num"></span>
+        <div class="body">
+          <div class="text" id="coach-text"></div>
+          <div class="note" id="coach-note"></div>
+        </div>
+        <div class="actions">
+          <button id="btn-coach-next" class="btn small primary" hidden>下一步</button>
+          <button id="btn-coach-help" class="btn small" hidden>帮我找</button>
+        </div>
+      </div>
       <div id="legend" class="legend"></div>
       <div class="board-wrap">
         <div class="board-frame">
@@ -55,6 +70,7 @@
       <div class="toolbar">
         <button id="btn-hint" class="btn">💡 提示</button>
         <button id="btn-restart" class="btn">↻ 重开</button>
+        <button id="btn-skip" class="btn" hidden>跳过教程</button>
         <p class="help-text">左键放置 / 取消 · 右键拖动画叉 / 擦除</p>
       </div>
     </section>
