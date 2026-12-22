@@ -1,0 +1,15 @@
+{
+  "name": "animal-sudoku",
+  "version": "1.0.0",
+  "description": "动物数独：在彩色棋盘上放置小动物的小游戏（Star Battle / Queens 类谜题），含关卡批量生成与难度评估算法",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "generate": "node scripts/generate-levels.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

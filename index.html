@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>动物数独</title>
+  <meta name="description" content="动物数独：在彩色棋盘上为每种颜色放一只小动物，同行、同列、相邻格子都不能有两只。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="src/ui/styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 关卡选择 -->
+    <section id="home" class="screen">
+      <header class="home-head">
+        <h1><span class="logo">🐾</span>动物数独</h1>
+        <p class="tagline">给每种颜色放一只小动物：同一行、同一列、相邻格子都不能有两只</p>
+      </header>
+      <nav class="size-tabs" id="size-tabs" aria-label="棋盘大小"></nav>
+      <p class="progress-text" id="progress-text"></p>
+      <div id="level-list"></div>
+      <details class="rules">
+        <summary>玩法与规则</summary>
+        <ul>
+          <li><b>左键</b>点击格子放置小动物，再点一次取消。每种颜色的区域里恰好放一只。</li>
+          <li>小动物所在<b>行、列</b>不能有其它小动物，周围 <b>8 格</b>内也不能有。</li>
+          <li><b>右键按住拖动</b>：从空格子开始划，会给划过的格子打叉；从有叉的格子开始划，会擦掉划过的叉。</li>
+          <li>放错不会有惩罚，冲突的小动物会变红，右上角记录错误次数。</li>
+          <li>触屏：点按放置，<b>长按后拖动</b>画叉 / 擦除。</li>
+        </ul>
+      </details>
+      <footer class="foot">每关都是唯一解 · 关卡由算法批量生成并按难度分档</footer>
+    </section>
+
+    <!-- 游戏 -->
+    <section id="game" class="screen" hidden>
+      <header class="hud">
+        <button id="btn-back" class="icon-btn" title="返回关卡列表" aria-label="返回关卡列表">←</button>
+        <div class="hud-title">
+          <span id="level-name"></span>
+          <span id="level-tier" class="tier-badge"></span>
+        </div>
+        <div class="hud-stats">
+          <span id="stat-time" title="用时">⏱ 0:00</span>
+          <span id="stat-mistakes" title="错误次数">✗ 0</span>
+          <span id="stat-hints" title="提示次数">💡 0</span>
+        </div>
+      </header>
+      <div id="legend" class="legend"></div>
+      <div class="board-wrap">
+        <div class="board-frame">
+          <div id="board" class="board" aria-label="棋盘"></div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button id="btn-hint" class="btn">💡 提示</button>
+        <button id="btn-restart" class="btn">↻ 重开</button>
+        <p class="help-text">左键放置 / 取消 · 右键拖动画叉 / 擦除</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- 胜利弹窗 -->
+  <div id="overlay" class="overlay" hidden>
+    <div class="dialog" role="dialog" aria-labelledby="win-title">
+      <div class="party" id="win-party">🎉</div>
+      <h2 id="win-title">完成！</h2>
+      <p class="stats" id="win-stats"></p>
+      <div class="badge" id="win-badge" hidden>🌟 完美通关</div>
+      <div class="actions">
+        <button id="btn-next" class="btn primary">下一关 →</button>
+        <button id="btn-again" class="btn">再玩一次</button>
+        <button id="btn-home" class="btn">返回列表</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/ui/main.js"></script>
+</body>
+</html>
